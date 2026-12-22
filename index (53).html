@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Accounting Apps</title>
+  <meta name="description" content="Portal Accounting Apps untuk pembukuan dan laporan keuangan.">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Accounting">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://script.google.com">
+  <style>
+    :root { --biru: #1e3a8a; --biru-muda: #3b82f6; --teks: #0f172a; --abu: #64748b; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--teks); }
+    #app { position: fixed; inset: 0; }
+    iframe { border: 0; width: 100%; height: 100%; display: block; background: #fff; }
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <iframe id="bingkai" title="Accounting Apps"
+            allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+
+<script>
+  /* ============================================================
+     GANTI LINK DI BAWAH dengan link /exec dari Apps Script Anda
+     (Deploy > Manage deployments > Web app URL). Harus berakhiran /exec.
+     ============================================================ */
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxoICMCrzmI1r8c6yXdM33S0rvxs6zVHLF6Q4-SKHvH7rw4juB90va5mdgtwKIrU3xPRg/exec';
+
+  // langsung tampilkan aplikasi (menu login), teruskan ?query dari alamat halaman ini
+  document.getElementById('bingkai').src = APP_URL + (location.search || '');
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
